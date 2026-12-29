@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sasikumar &amp; Athirai — Wedding Invitation | திருமண அழைப்பிதழ்</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Regal English & Crisp Tamil Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+Tamil:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --maroon-deep: #24050c;
+      --maroon-rich: #3d0915;
+      --maroon-velvet: #590d1f;
+      --gold-primary: #d4af37;
+      --gold-light: #f6e092;
+      --gold-dark: #9e7b1c;
+      --ivory-card: #fdf8ee;
+      --ivory-warm: #f7eedc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: radial-gradient(circle at top, #4a0b19 0%, #24050c 65%, #160206 100%);
+      color: #fdf8ee;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-tamil {
+      font-family: 'Noto Serif Tamil', serif;
+    }
+
+    /* Metallic Gold Foil Text Effect */
+    .gold-foil {
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 28%, #b38728 52%, #fbf5b7 76%, #aa771c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.18);
+    }
+
+    .gold-border {
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.14), inset 0 0 18px rgba(212, 175, 55, 0.08);
+    }
+
+    .ivory-parchment {
+      background: linear-gradient(180deg, #fffdf9 0%, #fdf6e7 55%, #f8ebd2 100%);
+      color: #360913;
+      border: 2px solid #d4af37;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), inset 0 0 0 4px #fdf8ee, inset 0 0 0 5px rgba(212, 175, 55, 0.55);
+    }
+
+    /* Curtain & Wax Seal Intro Overlay */
+    #curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #3c0713 0px,
+          #5d0c1f 18px,
+          #2c040d 38px,
+          #530a1b 58px
+        );
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.75);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 2px solid #d4af37;
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 2px solid #d4af37;
+    }
+
+    #curtain-overlay.opening .curtain-left {
+      transform: translateX(-100%);
+    }
+
+    #curtain-overlay.opening .curtain-right {
+      transform: translateX(100%);
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 10;
+      width: 148px;
+      height: 148px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #f6e092 0%, #d4af37 45%, #8c6714 100%);
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.75),
+        0 0 0 6px rgba(212, 175, 55, 0.35),
+        inset 0 2px 8px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: sealPulse 2.4s infinite ease-in-out;
+      transition: transform 0.3s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 0 0 6px rgba(212, 175, 55, 0.3), 0 0 24px rgba(246, 224, 146, 0.45);
+      }
+      50% {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 0 12px rgba(212, 175, 55, 0.12), 0 0 42px rgba(246, 224, 146, 0.8);
+      }
+    }
+
+    /* Floating Sparkle Particles Canvas */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Golden Flower Petal Overlay Canvas */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Royal Arch Couple Frame */
+    .royal-arch-frame {
+      border-radius: 140px 140px 24px 24px;
+      border: 3px solid #d4af37;
+      box-shadow:
+        0 0 0 5px #2e0710,
+        0 0 0 7px rgba(212, 175, 55, 0.75),
+        0 18px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(circle at center, #5e1123 0%, #2b060f 100%);
+    }
+
+    /* Subtle Mandala Watermark Spin */
+    .mandala-spin {
+      animation: slowRotate 65s linear infinite;
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reveal Animation on Scroll */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast Notification */
+    #toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: linear-gradient(135deg, #3d0915, #24050c);
+      color: #f6e092;
+      border: 1px solid #d4af37;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+      z-index: 60;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s ease;
+      white-space: nowrap;
+    }
+
+    #toast-box.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      #curtain-overlay, #top-controls, #floating-music-btn, #sparkle-canvas, #petal-canvas, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #2a060e !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-rose-950">
+
+  <!-- Ambient Golden Sparkles Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Golden Flower Petals Floating Overlay Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Background Nadaswaram Interval Music
+       Place your "Nadaswaram interval" MP3 file named "Nadaswaram interval.mp3" in the same folder as index.html -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Nadaswaram interval.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Mute / Unmute Music Button (Top-Right Corner) -->
+  <button
+    id="floating-music-btn"
+    onclick="toggleAmbientMusic()"
+    aria-label="Mute or unmute Nadaswaram background music"
+    title="Toggle Nadaswaram Music"
+    class="no-print fixed top-14 right-3 sm:top-16 sm:right-5 z-40 w-11 h-11 rounded-full bg-[#2a060e]/85 backdrop-blur-md border border-amber-400/70 text-amber-300 shadow-[0_6px_20px_rgba(0,0,0,0.55)] flex items-center justify-center hover:bg-amber-400/20 hover:scale-105 active:scale-95 transition"
+  >
+    <svg id="float-icon-off" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+    </svg>
+    <svg id="float-icon-on" class="w-5 h-5 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+    </svg>
+  </button>
+
+  <!-- Royal Velvet Curtain & Wax Seal Intro Overlay -->
+  <div id="curtain-overlay" aria-label="Wedding Invitation Envelope">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div id="seal-container" class="relative z-10 flex flex-col items-center text-center px-6">
+      <p class="font-tamil text-amber-200/90 text-sm sm:text-base tracking-wide mb-3 drop-shadow">
+        திருமண அழைப்பிதழ்
+      </p>
+      <h2 class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold tracking-wider mb-6">
+        Sasikumar &amp; Athirai
+      </h2>
+
+      <button id="open-invitation-btn" class="wax-seal-btn group focus:outline-none" aria-label="Tap to Open Invitation">
+        <span class="font-cinzel text-rose-950 font-black text-3xl tracking-tighter leading-none">S&amp;A</span>
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-950 mt-1.5 border-t border-rose-950/40 pt-1">
+          Tap to Open
+        </span>
+      </button>
+
+      <p class="mt-6 text-amber-100/80 text-sm italic">
+        20th January 2027 • Coimbatore
+      </p>
+    </div>
+  </div>
+
+  <!-- Sticky Top Control Bar (Language Toggle + Petal Density + Music + Share) -->
+  <header id="top-controls" class="sticky top-0 z-30 backdrop-blur-md bg-[#22040b]/85 border-b border-amber-500/30 px-3 py-2.5">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <!-- Bilingual Toggle -->
+      <div class="inline-flex rounded-full bg-rose-950/90 p-0.5 border border-amber-500/40">
+        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-amber-500 to-yellow-300 text-rose-950 shadow">
+          English
+        </button>
+        <button id="btn-lang-ta" onclick="setLanguage('ta')" class="px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-tamil font-semibold transition text-amber-200 hover:text-white">
+          தமிழ்
+        </button>
+      </div>
+
+      <!-- Petal Density + Music + Quick Share -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="petal-density-btn"
+          onclick="togglePetalDensity()"
+          title="Toggle Golden Petal Density"
+          class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-rose-950/90 border border-amber-500/40 text-amber-200 text-xs hover:bg-amber-500/20 transition"
+        >
+          <span>🌸</span>
+          <span id="petal-density-label" class="hidden sm:inline">Light</span>
+        </button>
+
+        <button id="music-toggle-btn" onclick="toggleAmbientMusic()" title="Toggle Nadaswaram Music" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-950/90 border border-amber-500/40 text-amber-200 text-xs hover:bg-amber-500/20 transition">
+          <svg id="music-icon-off" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <svg id="music-icon-on" class="w-4 h-4 text-amber-300 hidden animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span id="music-label" class="hidden md:inline">Music</span>
+        </button>
+
+        <button onclick="shareWhatsApp()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-rose-950 font-bold text-xs shadow hover:brightness-105 transition">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Invitation Container -->
+  <main class="relative z-10 max-w-xl mx-auto px-3 sm:px-5 py-6 sm:py-10 space-y-8">
+
+    <!-- HERO ROYAL CARD -->
+    <section class="relative rounded-3xl gold-border bg-gradient-to-b from-[#3b0814]/95 via-[#2a060e]/95 to-[#1f040a]/95 p-5 sm:p-8 text-center overflow-hidden shadow-2xl">
+      <!-- Decorative Corner Filigrees -->
+      <svg class="absolute top-3 left-3 w-12 h-12 text-amber-400/50" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 60V16C4 9.373 9.373 4 16 4h44M12 52V20c0-4.418 3.582-8 8-8h32" />
+        <circle cx="16" cy="16" r="3" fill="currentColor" />
+      </svg>
+      <svg class="absolute top-3 right-3 w-12 h-12 text-amber-400/50 rotate-90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 60V16C4 9.373 9.373 4 16 4h44M12 52V20c0-4.418 3.582-8 8-8h32" />
+        <circle cx="16" cy="16" r="3" fill="currentColor" />
+      </svg>
+      <svg class="absolute bottom-3 left-3 w-12 h-12 text-amber-400/50 -rotate-90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 60V16C4 9.373 9.373 4 16 4h44M12 52V20c0-4.418 3.582-8 8-8h32" />
+        <circle cx="16" cy="16" r="3" fill="currentColor" />
+      </svg>
+      <svg class="absolute bottom-3 right-3 w-12 h-12 text-amber-400/50 rotate-180" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 60V16C4 9.373 9.373 4 16 4h44M12 52V20c0-4.418 3.582-8 8-8h32" />
+        <circle cx="16" cy="16" r="3" fill="currentColor" />
+      </svg>
+
+      <!-- Subtle Rotating Mandala Backdrop -->
+      <svg class="mandala-spin absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 text-amber-400/[0.06] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M100 10 L110 45 L145 30 L125 65 L165 75 L130 95 L165 125 L125 135 L145 170 L110 155 L100 190 L90 155 L55 170 L75 135 L35 125 L70 95 L35 75 L75 65 L55 30 L90 45 Z" />
+      </svg>
+
+      <!-- Golden Ganesha Line-Art Emblem -->
+      <div class="relative z-10 my-3 flex justify-center">
+        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-amber-300 drop-shadow-[0_2px_10px_rgba(212,175,55,0.45)]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M46 24 C52 14, 68 14, 74 24" />
+          <path d="M50 18 C55 10, 65 10, 70 18" />
+          <circle cx="60" cy="10" r="2.5" fill="currentColor" />
+          <path d="M42 34 C50 26, 70 26, 78 34" />
+          <path d="M60 28 V36" />
+          <circle cx="60" cy="39" r="1.8" fill="currentColor" />
+          <path d="M40 36 C24 34, 22 58, 38 62" />
+          <path d="M80 36 C96 34, 98 58, 82 62" />
+          <path d="M47 45 Q52 42 56 45" />
+          <path d="M64 45 Q68 42 73 45" />
+          <path d="M56 48 C56 64, 74 68, 72 82 C70 90, 58 90, 58 82 C58 78, 63 77, 65 80" />
+          <path d="M47 56 L42 62" />
+          <path d="M73 56 L77 60" />
+          <path d="M34 98 Q60 108 86 98" />
+          <path d="M42 103 Q60 112 78 103" />
+        </svg>
+      </div>
+
+      <!-- Invitation Headings -->
+      <div class="relative z-10">
+        <h2 class="font-tamil text-lg sm:text-xl font-bold text-amber-200 tracking-wide">
+          திருமண அழைப்பிதழ்
+        </h2>
+        <h1 class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold tracking-widest uppercase mt-0.5">
+          Wedding Invitation
+        </h1>
+      </div>
+
+      <!-- Couple Royal Arch Frame with Permanent Couple Photo -->
+      <div class="relative z-10 my-6 flex flex-col items-center">
+        <div class="royal-arch-frame w-56 h-72 sm:w-64 sm:h-80 overflow-hidden rounded-t-full">
+          <img
+            src="couple.jpg"
+            alt="S. Sasikumar & D. Athirai"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+
+        <!-- Ornate SA Monogram Crest -->
+        <div class="-mt-7 relative z-20 bg-[#26050d] rounded-full p-2 border border-amber-400/80 shadow-xl">
+          <svg class="w-16 h-16 text-amber-300" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+            <path d="M36 22 L40 13 L50 19 L60 13 L64 22 Z" stroke-width="1.6" fill="rgba(212,175,55,0.2)" />
+            <path d="M50 84 C24 68, 16 44, 30 31 C39 23, 48 30, 50 36 C52 30, 61 23, 70 31 C84 44, 76 68, 50 84 Z" stroke-width="1.6" />
+            <path d="M24 72 C12 58, 12 38, 24 24" stroke-width="1.2" stroke-dasharray="3 2" />
+            <path d="M76 72 C88 58, 88 38, 76 24" stroke-width="1.2" stroke-dasharray="3 2" />
+            <text x="50" y="61" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="22" fill="#f6e092" stroke="none">SA</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Couple Names & Qualifications -->
+      <div class="relative z-10 space-y-3 mt-2 px-1">
+        <div>
+          <h3 class="font-cinzel gold-foil text-xl sm:text-3xl font-bold tracking-wide leading-snug break-words" data-i18n="groomName">
+            S. SASIKUMAR
+          </h3>
+          <p class="text-amber-200/90 text-sm sm:text-base font-semibold tracking-wider">
+            M.Sc., B.Ed.
+          </p>
+          <p class="text-amber-100/75 text-xs sm:text-sm italic" data-i18n="groomRole">
+            PGT, Sakthivigneswara Kalvinilayam, Tirupur
+          </p>
+          <p class="text-amber-200/85 text-xs sm:text-sm mt-1" data-i18n="groomParentsShort">
+            Son of Mr. D. Suresh &amp; Mrs. Parimila Suresh (Tirupur)
+          </p>
+        </div>
+
+        <!-- Ornamental Ampersand -->
+        <div class="flex items-center justify-center gap-3 my-2">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-amber-400/80"></span>
+          <span class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold">&amp;</span>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-amber-400/80"></span>
+        </div>
+
+        <div>
+          <h3 class="font-cinzel gold-foil text-xl sm:text-3xl font-bold tracking-wide leading-snug break-words" data-i18n="brideName">
+            D. ATHIRAI
+          </h3>
+          <p class="text-amber-200/90 text-sm sm:text-base font-semibold tracking-wider">
+            B.Sc. (Physics)
+          </p>
+          <p class="text-amber-100/75 text-xs sm:text-sm italic" data-i18n="brideRole">
+            Customer Relationship Executive, TATA CAPITAL, Coimbatore
+          </p>
+          <p class="text-amber-200/85 text-xs sm:text-sm mt-1" data-i18n="brideParentsShort">
+            Daughter of Mr. V.K. Dasan &amp; Mrs. Seetha Dasan (Selvapuram, Coimbatore)
+          </p>
+        </div>
+      </div>
+
+      <!-- Formal Invitation Message -->
+      <div class="relative z-10 mt-6 pt-5 border-t border-amber-400/30">
+        <p class="text-amber-100/95 text-base sm:text-lg leading-relaxed" data-i18n="inviteMessage">
+          Together with our parents and elders, we cordially invite you and your family to grace the auspicious occasion of our wedding and shower your blessings as we begin our journey together.
+        </p>
+      </div>
+    </section>
+
+    <!-- LIVE COUNTDOWN TIMER -->
+    <section class="fade-up rounded-2xl gold-border bg-[#29060e]/90 p-5 text-center shadow-xl">
+      <p class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold" data-i18n="countdownTitle">
+        Counting Down to Subhamuhurtham
+      </p>
+      <p class="text-sm text-amber-100/80 mt-0.5 mb-4" data-i18n="countdownSubtitle">
+        Wednesday, 20th January 2027 • 5:00 AM IST
+      </p>
+
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+        <div class="rounded-xl bg-gradient-to-b from-[#490b1a] to-[#23040b] border border-amber-400/50 py-3 px-1">
+          <span id="cd-days" class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-amber-200/80" data-i18n="days">Days</span>
+        </div>
+        <div class="rounded-xl bg-gradient-to-b from-[#490b1a] to-[#23040b] border border-amber-400/50 py-3 px-1">
+          <span id="cd-hours" class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-amber-200/80" data-i18n="hours">Hours</span>
+        </div>
+        <div class="rounded-xl bg-gradient-to-b from-[#490b1a] to-[#23040b] border border-amber-400/50 py-3 px-1">
+          <span id="cd-mins" class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-amber-200/80" data-i18n="mins">Mins</span>
+        </div>
+        <div class="rounded-xl bg-gradient-to-b from-[#490b1a] to-[#23040b] border border-amber-400/50 py-3 px-1">
+          <span id="cd-secs" class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-amber-200/80" data-i18n="secs">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEDDING EVENTS & SCHEDULE (IVORY PARCHMENT CARDS) -->
+    <section class="fade-up space-y-5">
+      <div class="text-center">
+        <p class="font-tamil text-amber-300 text-sm font-semibold">நிகழ்ச்சி நிரல்</p>
+        <h2 class="font-cinzel gold-foil text-2xl sm:text-3xl font-bold tracking-wider" data-i18n="eventsHeading">
+          Wedding Celebrations
+        </h2>
+      </div>
+
+      <!-- Event 1 & 2: Tuesday 19th January 2027 (Mappillai Azhaippu & Reception) -->
+      <div class="ivory-parchment rounded-2xl p-5 sm:p-7 relative">
+        <div class="flex items-center justify-between border-b border-amber-700/25 pb-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-rose-950 text-amber-200 text-xs font-semibold tracking-wide" data-i18n="dayOneBadge">
+            Day 1 • Tuesday, 19th January 2027
+          </span>
+          <span class="text-amber-800 text-xs font-bold uppercase tracking-widest">Coimbatore</span>
+        </div>
+
+        <!-- Mappillai Azhaippu -->
+        <div class="mb-5 pb-4 border-b border-dashed border-amber-700/30">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-playfair text-xl font-bold text-rose-950" data-i18n="mappillaiTitle">
+              Mappillai Azhaippu <span class="font-tamil text-base text-rose-800">(மாப்பிள்ளை அழைப்பு)</span>
+            </h3>
+            <span class="text-sm font-bold text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-md">
+              4:30 PM – 5:30 PM
+            </span>
+          </div>
+          <p class="text-sm text-rose-900/85 mt-1" data-i18n="mappillaiVenue">
+            Hotel Aranmanai Mandapam, Coimbatore
+          </p>
+        </div>
+
+        <!-- Wedding Reception -->
+        <div>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-playfair text-xl sm:text-2xl font-bold text-rose-950" data-i18n="receptionTitle">
+              Wedding Reception <span class="font-tamil text-base text-rose-800">(வரவேற்பு)</span>
+            </h3>
+            <span class="text-sm font-bold text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-md">
+              6:30 PM – 9:30 PM
+            </span>
+          </div>
+
+          <div class="mt-3 flex items-start gap-2.5 text-rose-950/90">
+            <svg class="w-5 h-5 text-rose-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <p class="text-sm sm:text-base leading-snug" data-i18n="receptionVenue">
+              <strong>Hotel Aranmanai Mandapam</strong><br />
+              Rangai Gowder Street (Near Flower Market), Coimbatore
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="no-print mt-4 flex flex-wrap gap-2.5">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Aranmanai+Rangai+Gowder+Street+Coimbatore" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-950 text-amber-200 text-xs sm:text-sm font-semibold hover:bg-rose-900 transition shadow">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+              <span data-i18n="viewMap">View on Google Maps</span>
+            </a>
+
+            <button onclick="downloadICS('reception')" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-950/40 bg-amber-100/80 text-rose-950 text-xs sm:text-sm font-semibold hover:bg-amber-200 transition">
+              <svg class="w-4 h-4 text-rose-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="addCalendar">Add to Calendar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3: Wednesday 20th January 2027 (Subhamuhurtham) -->
+      <div class="ivory-parchment rounded-2xl p-5 sm:p-7 relative">
+        <div class="flex items-center justify-between border-b border-amber-700/25 pb-3 mb-4">
+          <span class="px-3 py-1 rounded-full bg-rose-950 text-amber-200 text-xs font-semibold tracking-wide" data-i18n="dayTwoBadge">
+            Day 2 • Wednesday, 20th January 2027
+          </span>
+          <span class="text-amber-800 text-xs font-bold uppercase tracking-widest">Muhurtham</span>
+        </div>
+
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-playfair text-xl sm:text-2xl font-bold text-rose-950" data-i18n="muhurthamTitle">
+            Subhamuhurtham <span class="font-tamil text-base text-rose-800">(சுபமுகூர்த்தம்)</span>
+          </h3>
+          <span class="text-sm font-bold text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-md">
+            5:00 AM – 6:00 AM
+          </span>
+        </div>
+
+        <!-- Panchangam Auspicious Timing Note -->
+        <div class="mt-2.5 rounded-xl bg-amber-900/10 border border-amber-700/25 p-3 text-xs sm:text-sm text-rose-950/90 leading-relaxed" data-i18n="panchangamNote">
+          <strong>Auspicious Lagnam:</strong> Sri Parabhava Year, Thai 06 • Sukla Paksha Trayodashi • Mrigashirsha Nakshatram • Siddha Yogam • Dhanusu Lagnam
+        </div>
+
+        <div class="mt-3 flex items-start gap-2.5 text-rose-950/90">
+          <svg class="w-5 h-5 text-rose-800 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <p class="text-sm sm:text-base leading-snug" data-i18n="muhurthamVenue">
+            <strong>Sri Adhirshta Vinayagar Temple</strong> (Sri Murugan Sannadhi)<br />
+            Govindasamy Layout, Ashok Nagar, Chetty Street, Coimbatore
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="no-print mt-4 flex flex-wrap gap-2.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=Sri+Adhirshta+Vinayagar+Temple+Chetty+Street+Coimbatore" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-950 text-amber-200 text-xs sm:text-sm font-semibold hover:bg-rose-900 transition shadow">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <span data-i18n="viewMap">View on Google Maps</span>
+          </a>
+
+          <button onclick="downloadICS('muhurtham')" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-rose-950/40 bg-amber-100/80 text-rose-950 text-xs sm:text-sm font-semibold hover:bg-amber-200 transition">
+            <svg class="w-4 h-4 text-rose-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="addCalendar">Add to Calendar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAMILY & INVITERS SECTION -->
+    <section class="fade-up rounded-3xl gold-border bg-gradient-to-b from-[#360813]/95 to-[#22040b]/95 p-5 sm:p-7 space-y-6 shadow-2xl">
+      <div class="text-center">
+        <p class="font-tamil text-amber-300 text-sm font-semibold">தங்கள் நல்வரவை விரும்பும்</p>
+        <h2 class="font-cinzel gold-foil text-xl sm:text-2xl font-bold tracking-wider" data-i18n="familyHeader">
+          With Best Wishes From Our Families
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Groom's Family -->
+        <div class="rounded-2xl bg-[#24050c]/85 border border-amber-400/35 p-4 space-y-2">
+          <span class="inline-block text-[11px] uppercase tracking-widest text-amber-300 font-bold" data-i18n="groomFamilyTag">
+            Groom's Parents
+          </span>
+          <h3 class="font-playfair text-lg font-bold text-amber-100" data-i18n="groomParentsFull">
+            Mr. D. Suresh &amp;<br />Mrs. Parimila Suresh
+          </h3>
+          <p class="text-xs sm:text-sm text-amber-100/80 leading-relaxed" data-i18n="groomLineage">
+            <strong>Paternal Grandparents:</strong> Mr. N. Thandapani – Mrs. D. Pushpathaal (Poyampalayam, Amman Nagar, Tirupur)<br />
+            <strong>Maternal Grandparents:</strong> Late V. Murugesan – R. Maniammal
+          </p>
+          <p class="text-xs text-amber-200/75 pt-1" data-i18n="groomAddress">
+            1/440, 3rd Street, Lakshmi Nagar, Thottathupalayam, Nerupperichal, Tirupur - 641 602
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <a href="tel:+919092665061" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs hover:bg-amber-400/25 transition">
+              📞 90926 65061
+            </a>
+            <a href="tel:+919976065912" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs hover:bg-amber-400/25 transition">
+              📞 99760 65912
+            </a>
+          </div>
+        </div>
+
+        <!-- Bride's Family -->
+        <div class="rounded-2xl bg-[#24050c]/85 border border-amber-400/35 p-4 space-y-2">
+          <span class="inline-block text-[11px] uppercase tracking-widest text-amber-300 font-bold" data-i18n="brideFamilyTag">
+            Bride's Parents
+          </span>
+          <h3 class="font-playfair text-lg font-bold text-amber-100" data-i18n="brideParentsFull">
+            Mr. V.K. Dasan &amp;<br />Mrs. Seetha Dasan
+          </h3>
+          <p class="text-xs sm:text-sm text-amber-100/80 leading-relaxed" data-i18n="brideLineage">
+            <strong>Paternal Grandparents:</strong> Late V.S. Krishnan Achari – Ammu Ammal (Annamanada, Vadakkeli Parambil, Kizhakkedathu House)<br />
+            <strong>Maternal Grandparents:</strong> Late K.K. Sivan Achari – Ponnammal (Kumaranalloor, Karugappilly)
+          </p>
+          <p class="text-xs text-amber-200/75 pt-1" data-i18n="brideAddress">
+            21-B, Amul Nagar, 2nd Street, L.I.C. Colony, Selvapuram, Coimbatore - 641 026
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <a href="tel:+918940938395" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs hover:bg-amber-400/25 transition">
+              📞 89409 38395
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Relatives & Best Compliments -->
+      <div class="rounded-2xl bg-[#24050c]/70 border border-amber-400/25 p-4 text-center space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold" data-i18n="relativesHeader">
+          Maternal Uncles, Paternal Relatives &amp; Friends
+        </p>
+        <div class="text-xs sm:text-sm text-amber-100/85 space-y-1.5" data-i18n="relativesList">
+          <p><strong>Maternal Uncle &amp; Aunt:</strong> M. Govindaraj - G. Selvi, Salem • M. Suresh - S. Chellammal, Salem</p>
+          <p><strong>Pangali:</strong> V. Kumar - K. Saranya, Krishnagiri • P. Devaraj - D. Punitha, Coimbatore</p>
+          <p><strong>Uncle &amp; Aunt:</strong> M. Arunkumar - A. Suganya, Tirupur • T. Marimuthu - M. Nithya, Tirupur</p>
+          <p class="italic text-amber-200/80">and Relatives &amp; Friends</p>
+        </div>
+        <div class="pt-2 border-t border-amber-400/20">
+          <p class="text-xs sm:text-sm text-amber-200 font-semibold" data-i18n="complimentsLine">
+            With best compliments: <span class="gold-foil font-bold">Ramu</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ACTIONS (SHARE & PRINT) -->
+    <footer class="fade-up no-print text-center space-y-4 pb-8">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="shareWhatsApp()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-rose-950 font-bold text-sm shadow-lg hover:scale-[1.02] transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span data-i18n="shareBtn">Share Invitation on WhatsApp</span>
+        </button>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-rose-950/90 border border-amber-400/60 text-amber-200 font-semibold text-sm hover:bg-amber-400/15 transition">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span data-i18n="printBtn">Save / Print Card</span>
+        </button>
+      </div>
+
+      <p class="font-cinzel gold-foil text-sm tracking-widest pt-2">
+        S. Sasikumar &amp; D. Athirai • 20.01.2027
+      </p>
+    </footer>
+  </main>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast-box" role="status"></div>
+
+  <script>
+    // ==========================================
+    // 1. BILINGUAL DICTIONARY (ENGLISH & TAMIL)
+    // ==========================================
+    const i18n = {
+      en: {
+        groomName: 'S. SASIKUMAR',
+        groomRole: 'PGT, Sakthivigneswara Kalvinilayam, Tirupur',
+        groomParentsShort: 'Son of Mr. D. Suresh & Mrs. Parimila Suresh (Tirupur)',
+        brideName: 'D. ATHIRAI',
+        brideRole: 'Customer Relationship Executive, TATA CAPITAL, Coimbatore',
+        brideParentsShort: 'Daughter of Mr. V.K. Dasan & Mrs. Seetha Dasan (Selvapuram, Coimbatore)',
+        inviteMessage: 'Together with our parents and elders, we cordially invite you and your family to grace the auspicious occasion of our wedding and shower your blessings as we begin our journey together.',
+        countdownTitle: 'Counting Down to Subhamuhurtham',
+        countdownSubtitle: 'Wednesday, 20th January 2027 • 5:00 AM IST',
+        days: 'Days',
+        hours: 'Hours',
+        mins: 'Mins',
+        secs: 'Secs',
+        eventsHeading: 'Wedding Celebrations',
+        dayOneBadge: 'Day 1 • Tuesday, 19th January 2027',
+        mappillaiTitle: 'Mappillai Azhaippu <span class="font-tamil text-base text-rose-800">(மாப்பிள்ளை அழைப்பு)</span>',
+        mappillaiVenue: 'Hotel Aranmanai Mandapam, Coimbatore',
+        receptionTitle: 'Wedding Reception <span class="font-tamil text-base text-rose-800">(வரவேற்பு)</span>',
+        receptionVenue: '<strong>Hotel Aranmanai Mandapam</strong><br />Rangai Gowder Street (Near Flower Market), Coimbatore',
+        dayTwoBadge: 'Day 2 • Wednesday, 20th January 2027',
+        muhurthamTitle: 'Subhamuhurtham <span class="font-tamil text-base text-rose-800">(சுபமுகூர்த்தம்)</span>',
+        panchangamNote: '<strong>Auspicious Lagnam:</strong> Sri Parabhava Year, Thai 06 • Sukla Paksha Trayodashi • Mrigashirsha Nakshatram • Siddha Yogam • Dhanusu Lagnam',
+        muhurthamVenue: '<strong>Sri Adhirshta Vinayagar Temple</strong> (Sri Murugan Sannadhi)<br />Govindasamy Layout, Ashok Nagar, Chetty Street, Coimbatore',
+        viewMap: 'View on Google Maps',
+        addCalendar: 'Add to Calendar',
+        familyHeader: 'With Best Wishes From Our Families',
+        groomFamilyTag: "Groom's Parents",
+        groomParentsFull: 'Mr. D. Suresh &<br />Mrs. Parimila Suresh',
+        groomLineage: '<strong>Paternal Grandparents:</strong> Mr. N. Thandapani – Mrs. D. Pushpathaal (Poyampalayam, Amman Nagar, Tirupur)<br /><strong>Maternal Grandparents:</strong> Late V. Murugesan – R. Maniammal',
+        groomAddress: '1/440, 3rd Street, Lakshmi Nagar, Thottathupalayam, Nerupperichal, Tirupur - 641 602',
+        brideFamilyTag: "Bride's Parents",
+        brideParentsFull: 'Mr. V.K. Dasan &<br />Mrs. Seetha Dasan',
+        brideLineage: '<strong>Paternal Grandparents:</strong> Late V.S. Krishnan Achari – Ammu Ammal (Annamanada, Vadakkeli Parambil, Kizhakkedathu House)<br /><strong>Maternal Grandparents:</strong> Late K.K. Sivan Achari – Ponnammal (Kumaranalloor, Karugappilly)',
+        brideAddress: '21-B, Amul Nagar, 2nd Street, L.I.C. Colony, Selvapuram, Coimbatore - 641 026',
+        relativesHeader: 'Maternal Uncles, Paternal Relatives & Friends',
+        relativesList: '<p><strong>Maternal Uncle &amp; Aunt:</strong> M. Govindaraj - G. Selvi, Salem • M. Suresh - S. Chellammal, Salem</p><p><strong>Pangali:</strong> V. Kumar - K. Saranya, Krishnagiri • P. Devaraj - D. Punitha, Coimbatore</p><p><strong>Uncle &amp; Aunt:</strong> M. Arunkumar - A. Suganya, Tirupur • T. Marimuthu - M. Nithya, Tirupur</p><p class="italic text-amber-200/80">and Relatives &amp; Friends</p>',
+        complimentsLine: 'With best compliments: <span class="gold-foil font-bold">Ramu</span>',
+        shareBtn: 'Share Invitation on WhatsApp',
+        printBtn: 'Save / Print Card',
+        petalLight: 'Light',
+        petalFestive: 'Festive'
+      },
+      ta: {
+        groomName: 'செல்வன் S. சசிகுமார்',
+        groomRole: 'முதுகலை ஆசிரியர், சக்திவிக்னேஸ்வரா கல்விநிலையம், திருப்பூர்',
+        groomParentsShort: 'திரு. D. சுரேஷ் – திருமதி. S. பரிமிளா அவர்களின் புதல்வர் (திருப்பூர்)',
+        brideName: 'செல்வி D. அதிரை',
+        brideRole: 'வாடிக்கையாளர் உறவு நிர்வாகி, டாடா கேப்பிடல், கோவை',
+        brideParentsShort: 'திரு. V.K. தாசன் – திருமதி. D. சீதா அவர்களின் புதல்வி (செல்வபுரம், கோவை)',
+        inviteMessage: 'எங்கள் பெற்றோர் மற்றும் பெரியோர்களின் ஆசியுடன், எங்கள் திருமண நல்விழாவிற்கு வருகை தந்து மணமக்களை வாழ்த்தியருள அன்புடன் அழைக்கின்றோம்.',
+        countdownTitle: 'சுபமுகூர்த்த கவுண்டவுன்',
+        countdownSubtitle: 'புதன்கிழமை, 20 ஜனவரி 2027 • காலை 5:00 – 6:00 மணி',
+        days: 'நாட்கள்',
+        hours: 'மணி',
+        mins: 'நிமிடம்',
+        secs: 'வினாடி',
+        eventsHeading: 'திருமண வைபவங்கள்',
+        dayOneBadge: 'நாள் 1 • செவ்வாய்க்கிழமை, 19.01.2027',
+        mappillaiTitle: 'மாப்பிள்ளை அழைப்பு <span class="font-playfair text-base text-rose-800">(Mappillai Azhaippu)</span>',
+        mappillaiVenue: 'ஹோட்டல் அரண்மனை மண்டபம், கோவை (மாலை 4.30 – 5.30 மணி)',
+        receptionTitle: 'வரவேற்பு <span class="font-playfair text-base text-rose-800">(Reception)</span>',
+        receptionVenue: '<strong>ஹோட்டல் அரண்மனை மண்டபம்</strong><br />பூமார்க்கெட் அருகில், ரங்கே கவுடர் வீதி, கோவை (மாலை 6.30 – 9.30 மணி)',
+        dayTwoBadge: 'நாள் 2 • புதன்கிழமை, 20.01.2027',
+        muhurthamTitle: 'சுபமுகூர்த்தம் <span class="font-playfair text-base text-rose-800">(Subhamuhurtham)</span>',
+        panchangamNote: '<strong>முகூர்த்த விவரம்:</strong> ஸ்ரீ பராபவ வருடம், தை மாதம் 06 • சுக்ல பட்சம் திரியோதசி • மிருகசீரிஷம் நட்சத்திரம் • சித்தயோகம் • தனுசு லக்னம்',
+        muhurthamVenue: '<strong>ஸ்ரீ அதிர்ஷ்ட விநாயகர் கோவில்</strong> (ஸ்ரீ முருகன் சன்னதி)<br />கோவிந்தசாமி லேஅவுட், அசோக் நகர், செட்டி வீதி, கோவை',
+        viewMap: 'கூகுள் மேப்ஸ்',
+        addCalendar: 'காலண்டரில் சேர்',
+        familyHeader: 'தங்கள் நல்வரவை விரும்பும் குடும்பத்தினர்',
+        groomFamilyTag: 'மணமகன் பெற்றோர்',
+        groomParentsFull: 'திரு. D. சுரேஷ் &amp;<br />திருமதி. S. பரிமிளா',
+        groomLineage: '<strong>மகன்வழிப் பாட்டனார்–பாட்டி:</strong> திரு. N. தண்டபாணி – திருமதி. D. புஷ்பாத்தாள் (போயம்பாளையம், அம்மன் நகர், திருப்பூர்)<br /><strong>மகள்வழிப் பாட்டனார்–பாட்டி:</strong> தெய்வத்திருவாளர்கள். V. முருகேசன் – R. மணியம்மாள்',
+        groomAddress: '1/440, 3-வது வீதி, லட்சுமி நகர், தோட்டத்துப்பாளையம், நெருப்பெரிச்சல், திருப்பூர் - 641 602',
+        brideFamilyTag: 'மணமகள் பெற்றோர்',
+        brideParentsFull: 'திரு. V.K. தாசன் &amp;<br />திருமதி. D. சீதா',
+        brideLineage: '<strong>மகன்வழிப் பாட்டனார்–பாட்டி:</strong> தெய்வத்திருவாளர்கள். V.S. கிருஷ்ணன் ஆச்சாரி – அம்மு அம்மாள் (அன்னமனடா, வடக்கேலி பரம்பில், கிழக்கேடத்து வீடு)<br /><strong>மகள்வழிப் பாட்டனார்–பாட்டி:</strong> தெய்வத்திருவாளர்கள். K.K. சிவன் ஆச்சாரி – பொன்னம்மாள் (குமாரநல்லூர், கருகப்பிள்ளி)',
+        brideAddress: '21-B, அமுல் நகர், 2-ம் வீதி, L.I.C. காலனி, செல்வபுரம், கோவை - 641 026',
+        relativesHeader: 'தாய்மாமன், பங்காளி &amp; உறவினர்கள்',
+        relativesList: '<p><strong>தாய்மாமன் – அத்தை:</strong> M. கோவிந்தராஜ் - G. செல்வி, சேலம் • M. சுரேஷ் - S. செல்லம்மாள், சேலம்</p><p><strong>பங்காளி:</strong> V. குமார் - K. சரண்யா, கிருஷ்ணகிரி • P. தேவராஜ் - D. புனிதா, கோவை</p><p><strong>மாமா – அத்தை:</strong> M. அருண்குமார் - A. சுகன்யா, திருப்பூர் • T. மாரிமுத்து - M. நித்யா, திருப்பூர்</p><p class="italic text-amber-200/80">மற்றும் உறவினர்களும் நண்பர்களும்</p>',
+        complimentsLine: 'நல்வாழ்த்துக்கள்: <span class="gold-foil font-bold">ராமு (Ramu)</span>',
+        shareBtn: 'வாட்ஸ்அப்பில் பகிர்க',
+        printBtn: 'சேமி / அச்சிடுக',
+        petalLight: 'மெது',
+        petalFestive: 'விழா'
+      }
+    };
+
+    let currentLang = 'en';
+    let petalDensityMode = 'light'; // 'light' | 'festive'
+
+    function syncPetalDensityLabel() {
+      const label = document.getElementById('petal-density-label');
+      if (!label) return;
+      const dict = i18n[currentLang];
+      label.textContent = petalDensityMode === 'light' ? dict.petalLight : dict.petalFestive;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnTa = document.getElementById('btn-lang-ta');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-amber-500 to-yellow-300 text-rose-950 shadow';
+        btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-tamil font-semibold transition text-amber-200 hover:text-white';
+      } else {
+        btnTa.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-tamil font-semibold transition bg-gradient-to-r from-amber-500 to-yellow-300 text-rose-950 shadow';
+        btnEn.className = 'px-2.5 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold transition text-amber-200 hover:text-white';
+      }
+
+      syncPetalDensityLabel();
+    }
+
+    // ==========================================
+    // 2. CURTAIN OPENING & AUDIO UNLOCK
+    // ==========================================
+    const curtainOverlay = document.getElementById('curtain-overlay');
+    const openBtn = document.getElementById('open-invitation-btn');
+
+    function openInvitation() {
+      if (!curtainOverlay || curtainOverlay.classList.contains('opening')) return;
+      curtainOverlay.classList.add('opening');
+      playWelcomeChime();
+      setTimeout(() => {
+        curtainOverlay.classList.add('opened');
+      }, 950);
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener('click', openInvitation);
+    }
+
+    // ==========================================
+    // 3. LIVE COUNTDOWN (JAN 20, 2027 5:00 AM IST)
+    // ==========================================
+    const muhurthamTarget = new Date('2027-01-20T05:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, muhurthamTarget - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ==========================================
+    // 4. .ICS CALENDAR DOWNLOADS
+    // ==========================================
+    function downloadICS(type) {
+      const isReception = type === 'reception';
+      const event = isReception
+        ? {
+            uid: 'sasikumar-athirai-reception@2027',
+            start: '20270119T130000Z', // 6:30 PM IST
+            end: '20270119T160000Z',   // 9:30 PM IST
+            summary: 'Wedding Reception — S. Sasikumar & D. Athirai',
+            location: 'Hotel Aranmanai Mandapam, Rangai Gowder Street, Coimbatore',
+            filename: 'Sasikumar-Athirai-Reception.ics'
+          }
+        : {
+            uid: 'sasikumar-athirai-muhurtham@2027',
+            start: '20270119T233000Z', // 5:00 AM IST on Jan 20
+            end: '20270120T003000Z',   // 6:00 AM IST on Jan 20
+            summary: 'Subhamuhurtham — S. Sasikumar & D. Athirai',
+            location: 'Sri Adhirshta Vinayagar Temple, Chetty Street, Coimbatore',
+            filename: 'Sasikumar-Athirai-Muhurtham.ics'
+          };
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Sasikumar Athirai Wedding//EN',
+        'BEGIN:VEVENT',
+        `UID:${event.uid}`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
+        `DTSTART:${event.start}`,
+        `DTEND:${event.end}`,
+        `SUMMARY:${event.summary}`,
+        `LOCATION:${event.location}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      try {
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = event.filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(currentLang === 'ta' ? 'காலண்டர் கோப்பு பதிவிறக்கப்பட்டது' : 'Calendar event downloaded');
+      } catch (err) {
+        showToast('Unable to download calendar file');
+      }
+    }
+
+    // ==========================================
+    // 5. WHATSAPP SHARE
+    // ==========================================
+    function shareWhatsApp() {
+      const text =
+        'Wedding Invitation: S. Sasikumar (M.Sc., B.Ed.) & D. Athirai (B.Sc. Physics)\n' +
+        'Reception: Tue, 19 Jan 2027 (6:30 PM – 9:30 PM) at Hotel Aranmanai Mandapam, Coimbatore\n' +
+        'Muhurtham: Wed, 20 Jan 2027 (5:00 AM – 6:00 AM) at Sri Adhirshta Vinayagar Temple, Coimbatore';
+      const shareUrl = window.location.href.startsWith('http') ? `\n${window.location.href}` : '';
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text + shareUrl)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==========================================
+    // 6. NADASWARAM BACKGROUND MUSIC CONTROLLER
+    // ==========================================
+    const bgMusic = document.getElementById('bgMusic');
+    let musicPlaying = false;
+    let userManuallyMuted = false;
+
+    function updateMusicIcons(isPlaying) {
+      const headerOff = document.getElementById('music-icon-off');
+      const headerOn = document.getElementById('music-icon-on');
+      const floatOff = document.getElementById('float-icon-off');
+      const floatOn = document.getElementById('float-icon-on');
+
+      if (isPlaying) {
+        if (headerOff) headerOff.classList.add('hidden');
+        if (headerOn) headerOn.classList.remove('hidden');
+        if (floatOff) floatOff.classList.add('hidden');
+        if (floatOn) floatOn.classList.remove('hidden');
+      } else {
+        if (headerOn) headerOn.classList.add('hidden');
+        if (headerOff) headerOff.classList.remove('hidden');
+        if (floatOn) floatOn.classList.add('hidden');
+        if (floatOff) floatOff.classList.remove('hidden');
+      }
+    }
+
+    function playWelcomeChime() {
+      if (!bgMusic || userManuallyMuted) return;
+      bgMusic.volume = 0.85;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicPlaying = true;
+          updateMusicIcons(true);
+        }).catch(() => {
+          musicPlaying = false;
+          updateMusicIcons(false);
+        });
+      }
+    }
+
+    function toggleAmbientMusic() {
+      if (!bgMusic) return;
+
+      if (!musicPlaying || bgMusic.paused) {
+        userManuallyMuted = false;
+        bgMusic.volume = 0.85;
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          updateMusicIcons(true);
+          showToast(currentLang === 'ta' ? 'நாதஸ்வர இசை ஒலிக்கிறது' : 'Nadaswaram music playing');
+        }).catch(() => {
+          showToast('Add nadaswaram.mp3 in the same folder');
+        });
+      } else {
+        userManuallyMuted = true;
+        bgMusic.pause();
+        musicPlaying = false;
+        updateMusicIcons(false);
+        showToast(currentLang === 'ta' ? 'இசை நிறுத்தப்பட்டது' : 'Music muted');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      playWelcomeChime();
+      syncPetalDensityLabel();
+    });
+
+    function unlockAudioOnFirstInteraction() {
+      if (!musicPlaying && !userManuallyMuted) {
+        playWelcomeChime();
+      }
+      document.removeEventListener('click', unlockAudioOnFirstInteraction);
+      document.removeEventListener('touchstart', unlockAudioOnFirstInteraction);
+    }
+
+    document.addEventListener('click', unlockAudioOnFirstInteraction, { once: true });
+    document.addEventListener('touchstart', unlockAudioOnFirstInteraction, { once: true });
+
+    // ==========================================
+    // 7. TOAST NOTIFICATION & SCROLL REVEAL
+    // ==========================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2600);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ==========================================
+    // 8. FLOATING GOLDEN SPARKLES BACKGROUND
+    // ==========================================
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(45, Math.floor(window.innerWidth / 16));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.1 + 0.6,
+          speedY: -(Math.random() * 0.35 + 0.15),
+          speedX: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.65 + 0.2,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.phase += 0.03;
+
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+
+        const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(246, 224, 146, ${twinkle})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateSparkles);
+    }
+
+    // ==========================================
+    // 9. GOLDEN FLOWER PETALS OVERLAY CANVAS
+    // ==========================================
+    const petalCanvas = document.getElementById('petal-canvas');
+    const petalCtx = petalCanvas.getContext('2d');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let petalWidth = 0;
+    let petalHeight = 0;
+    let petals = [];
+
+    function resizePetalCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      petalWidth = window.innerWidth;
+      petalHeight = window.innerHeight;
+      petalCanvas.width = Math.floor(petalWidth * dpr);
+      petalCanvas.height = Math.floor(petalHeight * dpr);
+      petalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createPetal(randomY = false) {
+      const size = 7 + Math.random() * 9;
+      return {
+        x: Math.random() * petalWidth,
+        y: randomY ? Math.random() * petalHeight : -20 - Math.random() * 120,
+        size,
+        vy: 0.55 + Math.random() * 0.95,
+        swayAmp: 0.5 + Math.random() * 1.1,
+        swayFreq: 0.008 + Math.random() * 0.012,
+        phase: Math.random() * Math.PI * 2,
+        rotation: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.03,
+        flip: Math.random() * Math.PI * 2,
+        vFlip: 0.025 + Math.random() * 0.035,
+        alpha: 0.45 + Math.random() * 0.45
+      };
+    }
+
+    function initPetals() {
+      if (prefersReducedMotion) {
+        petals = [];
+        return;
+      }
+      const isMobile = petalWidth < 640;
+      const count = petalDensityMode === 'festive'
+        ? (isMobile ? 36 : 60)
+        : (isMobile ? 16 : 26);
+      petals = Array.from({ length: count }, () => createPetal(true));
+    }
+
+    function togglePetalDensity() {
+      petalDensityMode = petalDensityMode === 'light' ? 'festive' : 'light';
+      syncPetalDensityLabel();
+      initPetals();
+      const msg = currentLang === 'ta'
+        ? (petalDensityMode === 'festive' ? 'விழா பூ இதழ்கள் இயக்கப்பட்டன' : 'மெதுவான பூ இதழ்கள்')
+        : (petalDensityMode === 'festive' ? 'Festive golden petals enabled' : 'Light golden petals enabled');
+      showToast(msg);
+    }
+
+    function drawPetal(p) {
+      petalCtx.save();
+      petalCtx.translate(p.x, p.y);
+      petalCtx.rotate(p.rotation);
+      const scaleX = Math.max(0.25, Math.abs(Math.cos(p.flip)));
+      petalCtx.scale(scaleX, 1);
+      petalCtx.globalAlpha = p.alpha;
+
+      const grad = petalCtx.createLinearGradient(0, -p.size, 0, p.size);
+      grad.addColorStop(0, '#fff3bd');
+      grad.addColorStop(0.55, '#d4af37');
+      grad.addColorStop(1, '#8f6914');
+
+      petalCtx.beginPath();
+      petalCtx.moveTo(0, -p.size);
+      petalCtx.bezierCurveTo(p.size * 0.85, -p.size * 0.35, p.size * 0.75, p.size * 0.7, 0, p.size);
+      petalCtx.bezierCurveTo(-p.size * 0.75, p.size * 0.7, -p.size * 0.85, -p.size * 0.35, 0, -p.size);
+      petalCtx.closePath();
+
+      petalCtx.fillStyle = grad;
+      petalCtx.fill();
+      petalCtx.restore();
+    }
+
+    function animatePetals() {
+      petalCtx.clearRect(0, 0, petalWidth, petalHeight);
+
+      for (const p of petals) {
+        p.phase += p.swayFreq;
+        p.x += Math.sin(p.phase) * p.swayAmp;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        p.flip += p.vFlip;
+
+        if (p.y > petalHeight + 30 || p.x < -40 || p.x > petalWidth + 40) {
+          Object.assign(p, createPetal(false));
+        }
+
+        drawPetal(p);
+      }
+
+      requestAnimationFrame(animatePetals);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+      resizePetalCanvas();
+      initPetals();
+    });
+
+    window.onload = function() {
+      resizeCanvas();
+      initParticles();
+      animateSparkles();
+
+      resizePetalCanvas();
+      initPetals();
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(animatePetals);
+      }
+    };
+  </script>
+</body>
+</html>
